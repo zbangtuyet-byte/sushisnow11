@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - Sushi Snow</title>
+    <link rel="stylesheet" href="css/style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="nav-full">
+        <nav>
+            <div class="logo">
+                <a href="index.html"><img src="image/logo.jpg" alt="Logo Sushi Snow"></a>
+            </div>
+            <button class="menu-toggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="gioithieu.html">Giới thiệu</a></li>
+                    <li><a href="tintuc.html">Tin tức</a></li>
+                    <li><a href="sanpham.html" class="active">Sản phẩm</a></li>
+                    <li class="dropdown">
+                        <a href="#">Set combo ▾</a>
+                        <ul class="menu-con">
+                            <li><a href="combo1.html">Combo gia đình &amp; nhóm</a></li>
+                            <li><a href="combo2.html">Combo cặp đôi &amp; cá nhân</a></li>
+                            <li><a href="#">Combo 10 sushi ngẫu nhiên</a></li>
+                            <li><a href="#">Combo 3 sashimi và 1 Coca vừa</a></li>
+                            <li><a href="#">Combo 2 set sushi mix đủ loại</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-icon"><a href="cart.html" aria-label="Giỏ hàng" title="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i><span class="menu-text"> Giỏ hàng</span><span id="soGio" class="so-gio" style="display:none">0</span></a></li>
+                    <li class="dropdown menu-icon">
+                        <a href="#" aria-label="Tài khoản" title="Tài khoản"><i class="fa-solid fa-circle-user"></i><span class="menu-text"> Tài khoản</span> ▾</a>
+                        <ul class="menu-con">
+                            <li><a href="taikhoan.html"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a></li>
+                            <li><a href="taikhoan.html?tab=dangky"><i class="fa-solid fa-user-plus"></i> Đăng ký</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- CHI TIẾT SẢN PHẨM -->
+        <div class="product-detail-section">
+            <div class="row">
+                <div class="left">
+                    <img src="image/sp9.jpg" alt="Sản phẩm Sushi Snow" id="main-img">
+                    <div class="thumbnail-row" id="thumbs"></div>
+                </div>
+
+                <div class="right">
+                    <h2 id="ten"></h2>
+                    <p id="mota"></p>
+                    <h3 class="price" id="gia"></h3>
+                    <div class="quantity-box">
+                        <label><b>Số lượng: </b></label>
+                        <button onclick="decreaseQty()" aria-label="Giảm">-</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button onclick="increaseQty()" aria-label="Tăng">+</button>
+                    </div>
+                    <button class="btn-order" onclick="orderProduct()">Mua Ngay</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SẢN PHẨM TƯƠNG TỰ -->
+        <section class="container related-products-section">
+            <h1 class="section-title">SUSHI VÀ SASHIMI</h1>
+            <div class="row product-list" id="sptt"></div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-box">
+                <h2>SUSHI SNOW</h2>
+                <p>Hương vị ẩm thực Nhật Bản<br>tươi ngon, tinh tế mỗi ngày.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Liên kết</h3>
+                <a href="index.html">Trang chủ</a>
+                <a href="sanpham.html">Sushi - Sashimi</a>
+                <a href="gioithieu.html">Liên hệ</a>
+            </div>
+            <div class="footer-box">
+                <h3>Liên hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</p>
+                <p><i class="fa-solid fa-phone"></i> 0964 001 080</p>
+                <p><i class="fa-solid fa-envelope"></i> sushisnow@gmail.com</p>
+            </div>
+            <div class="footer-box">
+                <h3>Theo dõi</h3>
+                <div class="social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 SUSHI SNOW - All Rights Reserved</div>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <script src="js/ds.js"></script>
+    <script>
+        // 1. Lấy ID sản phẩm từ URL (nếu không có mặc định lấy id = 1 hoặc phần tử đầu tiên)
+        let currentUrl = window.location.href;
+        let url = new URL(currentUrl);
+        let id = url.searchParams.get("id");
+
+        let item = ds.find(a => a.id === Number(id));
+        
+        // Phòng hờ trường hợp người dùng vào thẳng trang detail.html mà không truyền ?id=...
+        if (!item && ds.length > 0) {
+            item = ds[0];
+        }
+
+        // 2. Hiển thị thông tin sản phẩm chính lên giao diện
+        if (item) {
+            document.getElementById("main-img").src = `image/${item.hinh}`;
+            document.getElementById("main-img").alt = item.ten;
+
+            // Ảnh nhỏ: món đang xem + các món cùng loại (tối đa 4 ảnh)
+            let dsAnh = [item, ...ds.filter(i => i.loai === item.loai && i.id !== item.id)].slice(0, 4);
+            let htmlAnh = "";
+            for (let k = 0; k < dsAnh.length; k++) {
+                htmlAnh += `<div class="frame" onclick="changeImage('image/${dsAnh[k].hinh}')"><img src="image/${dsAnh[k].hinh}" alt="${dsAnh[k].ten}"></div>`;
+            }
+            document.getElementById("thumbs").innerHTML = htmlAnh;
+            document.getElementById("ten").innerText = item.ten;
+            document.getElementById("gia").innerHTML = hienGia(item);
+            document.getElementById("mota").innerText = item.mota;
+
+            // 3. Hiển thị danh sách sản phẩm tương tự (cùng loại)
+            let loai = item.loai;
+            let sptt = ds.filter(i => i.loai === loai && i.id !== item.id);
+
+            let htmlSptt = "";
+            for (let i = 0; i < sptt.length; i++) {
+                htmlSptt += `
+                <div class="col3">
+                    <img src="image/${sptt[i].hinh}" alt="${sptt[i].ten}" onclick="detail(${sptt[i].id})" style="cursor:pointer">
+                    <h2>${sptt[i].ten}</h2>
+                    <p>${sptt[i].mota}</p>
+                    <h3>${hienGia(sptt[i])}</h3>
+                    <button class="fm" onclick="detail(${sptt[i].id})">MUA NGAY</button>
+                </div>`;
+            }
+            document.getElementById("sptt").innerHTML = htmlSptt;
+        }
+
+        // 4. Các hàm xử lý đổi ảnh Thumbnail khi click vào
+        function changeImage(imagePath) {
+            document.getElementById("main-img").src = imagePath;
+        }
+
+        // 5. Hàm tăng giảm số lượng sản phẩm
+        function increaseQty() {
+            let qtyInput = document.getElementById("quantity");
+            let val = parseInt(qtyInput.value);
+            qtyInput.value = val + 1;
+        }
+
+        function decreaseQty() {
+            let qtyInput = document.getElementById("quantity");
+            let val = parseInt(qtyInput.value);
+            if (val > 1) {
+                qtyInput.value = val - 1;
+            }
+        }
+
+        // 6. Hàm xử lý nút "Đặt món ngay" (Thêm vào giỏ hàng localStorage và chuyển sang trang giỏ hàng)
+        function orderProduct() {
+            let quantity = parseInt(document.getElementById("quantity").value);
+            
+            // Lấy giỏ hàng từ localStorage (hoặc mảng trống nếu chưa có)
+            let giohang = JSON.parse(localStorage.getItem('giohang_Storage')) || [];
+
+            // Kiểm tra sản phẩm đã có trong giỏ hàng chưa
+            let foundIndex = giohang.findIndex(p => p.id === item.id);
+            if (foundIndex !== -1) {
+                // Đã có thì cộng dồn số lượng
+                giohang[foundIndex].sl = (giohang[foundIndex].sl || 1) + quantity;
+            } else {
+                // Chưa có thì thêm mới kèm số lượng chọn
+                let productToAdd = { ...item };
+                productToAdd.sl = quantity;
+                giohang.push(productToAdd);
+            }
+
+            // Lưu lại vào localStorage
+            localStorage.setItem("giohang_Storage", JSON.stringify(giohang));
+            
+            alert(`Đã thêm "${item.ten}" (Số lượng: ${quantity}) vào giỏ hàng rồi nhé!`);
+            
+            // Chuyển hướng sang trang giỏ hàng (cart.html)
+            window.location.href = "cart.html";
+        }
+
+        // 7. Hàm chuyển hướng sang trang chi tiết kèm ID sản phẩm khác
+        function detail(productId) {
+            window.location.href = `detail.html?id=${productId}`;
+        }
+    
+    </script>
+</body>
+
+</html>

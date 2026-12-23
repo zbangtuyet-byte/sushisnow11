@@ -1,0 +1,814 @@
+
+/* CÀI ĐẶT CHUNG */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* HEADER VÀ MENU */
+.nav-full {
+    width: 100%;
+}
+
+nav {
+    width: 100%;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ebffff;
+    position: relative;
+    z-index: 100;
+}
+
+.logo img {
+    width: 80px;
+    height: 80px;
+    margin-left: 30px;
+    border-radius: 70%;
+    object-fit: contain;
+}
+
+.menu {
+    margin-right: 60px;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu > ul {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu li {
+    position: relative;
+    display: block;
+    padding: 0;
+    background-color: transparent;
+}
+
+.menu li a {
+    display: block;
+    padding: 15px 12px;
+    text-decoration: none;
+    color: rgba(54, 25, 0, 0.945);
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu li a:hover {
+    color: rgb(234, 51, 0);
+}
+
+/* MENU CON */
+.menu ul li .menu-con {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 280px;
+    padding: 5px 0;
+    margin: 0;
+    background-color: #e8ffff;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    z-index: 1000;
+}
+
+.menu ul li .menu-con li {
+    display: block;
+    width: 100%;
+}
+
+.menu ul li .menu-con li a {
+    padding: 12px 15px;
+    white-space: normal;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.menu ul li .menu-con li a:hover {
+    color: rgb(234, 51, 0);
+    background-color: #d8f5f5;
+}
+
+.menu ul li.dropdown:hover .menu-con {
+    display: block;
+}
+
+/* BANNER */
+.banner-container {
+    width: 100%;
+}
+.banner,
+.banner-1 {
+    width: 100%;
+}
+
+.banner-1 {
+    position: relative;
+    height: 600px;
+}
+
+.banner-1 img {
+    width: 100%;
+    height: 100%;
+    
+    object-position: center;
+}
+
+/* NÚT CHUYỂN BANNER */
+.btn-left,
+.btn-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-left {
+    left: 20px;
+}
+
+.btn-right {
+    right: 20px;
+}
+
+.btn-left:hover,
+.btn-right:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* KHU VỰC SẢN PHẨM */
+.container {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+.related-products-section {
+    padding-top: 25px;
+    padding-bottom: 30px;
+    margin-top: 20px;
+}
+
+.section-title {
+    width: 100%;
+    margin: 0 0 20px;
+    text-align: left;
+    color: #222;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+
+/* THẺ SẢN PHẨM */
+.col3 {
+    width: 25%;
+    padding: 15px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background-color: #fbfeff5f;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.col3:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.col3 img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.col3 h2 {
+    font-size: 20px;
+    margin: 15px 0 10px;
+}
+
+/* Tên món luôn nằm trên 1 hàng (chữ tự thu nhỏ vừa khung, quá dài thì hiện ...) */
+.col3:not(.news-card) h2 {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.col3 p {
+    min-height: 40px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.col3 h3 {
+    color: #c0392b;
+    margin: 12px 0;
+}
+
+.col3 button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #00505e;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.col3 button:hover {
+    background-color: #00a6a6;
+}
+
+/* BA KHỐI QUẢNG CÁO */
+.ads-section {
+    width: 100%;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 20px;
+    background-color: #f5f5f5;
+}
+
+.col4 {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.col4 img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    margin: 0 auto 15px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.col4 h2 {
+    font-size: 22px;
+    margin: 10px 0;
+    color: #00505e;
+}
+
+.col4 p {
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+/* FOOTER */
+footer {
+    width: 100%;
+    margin-top: 0;
+    background-color: #000a0c;
+    color: white;
+}
+
+.footer-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 35px 25px;
+}
+
+.footer-box {
+    flex: 1;
+    min-width: 180px;
+}
+
+.footer-box h2,
+.footer-box h3 {
+    margin-top: 0;
+    color: #f5c542;
+}
+
+.footer-box p {
+    line-height: 1.7;
+}
+
+.footer-box > a {
+    display: block;
+    margin: 10px 0;
+    color: white;
+    text-decoration: none;
+}
+
+.footer-box > a:hover {
+    color: #f5c542;
+}
+
+.social {
+    display: flex;
+    gap: 18px;
+}
+
+.social a {
+    color: white;
+    font-size: 24px;
+    transition: 0.3s;
+}
+
+.social a:hover {
+    color: #f5c542;
+}
+
+.footer-bottom {
+    padding: 15px;
+    border-top: 1px solid #334044;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+body{
+    position: relative;
+}
+#login{
+    width: 500px;
+    border: 1px solid red;
+    position: absolute;
+    z-index: 10;
+    top: 200px;
+    left: calc(50% - 250px);
+    min-height: 100px;
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    display: none;
+    
+
+}
+#dangky{
+    width: 500px;
+    border: 1px solid red;
+    position: absolute;
+    z-index: 10;
+    top: 200px;
+    left: calc(50% - 250px);
+    min-height: 100px;
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    display: none;
+    
+
+}
+.gr input{
+    width: 100%;
+    padding: 5px;
+    margin: 5px 0;
+    outline: none;
+
+}
+.gr{
+    text-align: left;
+}
+
+#btnTat {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    cursor: pointer;
+}
+
+
+
+/* =====================================================
+   PHẦN BỔ SUNG (cho các thành phần mới, không sửa CSS cũ)
+   ===================================================== */
+.container{max-width:95%}
+.banner-1 img{object-fit:cover}
+
+/* logo + menu */
+.logo a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo span{font-size:22px;font-weight:bold;color:#00505e;letter-spacing:1px}
+.menu li a.active{color:rgb(234,51,0)}
+.menu>ul>li:last-child .menu-con{left:auto;right:0}
+.menu-toggle{display:none;margin-right:15px;width:42px;height:42px;border:1px solid #b5d3d3;border-radius:6px;background:#fff;font-size:18px;cursor:pointer}
+
+/* lưới sản phẩm */
+.product-list{gap:20px}
+.product-list .col3{width:calc(25% - 15px);display:flex;flex-direction:column;align-items:center}
+.product-list .col3 p{flex:1}
+.col3 .tag{display:inline-block;padding:2px 12px;border-radius:999px;background:#e8ffff;color:#00505e;font-size:12px}
+#shownews .col3 h3{color:#666;font-size:14px;font-weight:normal}
+
+/* nút dùng chung màu chủ đạo */
+.btn-pay,#btnLogin,#btnDangKy{background:#00505e;color:#fff;border:none;border-radius:5px;padding:10px 20px;font-weight:bold;cursor:pointer;transition:0.3s}
+.btn-pay:hover,#btnLogin:hover,#btnDangKy:hover{background:#00a6a6}
+
+/* giới thiệu */
+.about{display:block}
+.about-block{max-width:900px;margin:0 auto 20px;padding:20px 25px;background:#fff;border:1px solid #e2e2e2;border-left:4px solid #00505e;border-radius:10px;line-height:1.7}
+.about-block h2{margin-top:0;color:#00505e}
+
+/* đăng nhập / đăng ký: trang riêng, hiện sẵn ở giữa trang */
+.auth-section{display:flex;justify-content:center;padding:50px 20px;background:#f5f5f5}
+.auth-section #login,.auth-section #dangky{display:block;position:relative;top:auto;left:auto;width:100%;max-width:440px;padding:35px 30px 25px;text-align:left;border:1px solid #e2e2e2;border-top:4px solid #00505e;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+.auth-section h1{margin:0 0 5px;text-align:center;color:#00505e}
+.auth-sub{margin:0 0 10px;text-align:center;color:#666;font-size:14px}
+.auth-section .gr label{display:block;margin-top:12px;font-size:14px;font-weight:bold}
+.auth-section .gr input{padding:11px 12px;border:1px solid #ccc;border-radius:6px;font-size:15px}
+.auth-section .gr input:focus{border-color:#00a6a6;box-shadow:0 0 0 3px rgba(0,166,166,0.15)}
+.auth-section #btnLogin,.auth-section #btnDangKy{width:100%;margin-top:20px;padding:12px}
+#btnTat{width:30px;height:30px;border:none;border-radius:50%;background:#eef6f6;font-size:18px;line-height:1}
+#btnTat:hover{background:#00505e;color:#fff}
+#thongbao{min-height:22px;margin:12px 0 0;text-align:center;font-size:14px}
+#thongbao.loi{color:#c0392b}
+#thongbao.ok{color:#1e8449}
+.auth-link{display:block;margin-top:12px;text-align:center;font-size:14px;color:#555;text-decoration:none}
+.auth-link b{color:#00505e}
+
+/* giỏ hàng */
+.cart-section{padding:30px 0 10px}
+.cart-section>.row:first-child{justify-content:center}
+.cart-section h1{color:#222;margin:0 0 15px}
+.cart-wrap{gap:0;background:#fff;border:1px solid #e2e2e2;border-radius:10px;overflow:hidden}
+.cart-wrap table{width:100%;border-collapse:collapse}
+.cart-wrap th{padding:13px 10px;text-align:left;background:#00505e;color:#fff;font-size:14px}
+.cart-wrap td{padding:12px 10px;border-bottom:1px solid #eee;vertical-align:middle}
+.cart-wrap td img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.cart-wrap tfoot td{background:#ebffff;font-weight:bold;border-bottom:none}
+#tongtien{color:#c0392b;font-size:20px}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border:1px solid #ccc;border-radius:50%;background:#f5f5f5;font-size:16px;cursor:pointer}
+.qty button:hover{border-color:#00505e;color:#00505e}
+.btn-xoa{padding:5px 14px;border:1px solid #c0392b;border-radius:5px;background:#fff;color:#c0392b;cursor:pointer;transition:0.3s}
+.btn-xoa:hover{background:#c0392b;color:#fff}
+.cart-empty{text-align:center;padding:35px 10px!important;color:#666}
+.cart-empty a{color:#00505e;font-weight:bold}
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);padding:12px 22px;border-radius:25px;background:#000a0c;color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:0.3s;z-index:999}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* logo (ảnh logo đã có chữ, nền trắng hoà vào nền menu) */
+.logo img{width:auto;height:70px;margin-left:20px;border-radius:0;object-fit:contain;mix-blend-mode:multiply}
+
+/* responsive bổ sung */
+@media (max-width:900px){
+    .product-list .col3{width:calc(33.333% - 14px)}
+}
+@media (max-width:768px){
+    nav{flex-direction:row;flex-wrap:wrap;padding:10px 0}
+    .logo img{height:50px;margin:0 0 0 15px}
+    .menu-toggle{display:block}
+    .menu{display:none;width:100%;margin:0}
+    .menu.open{display:block}
+    .menu>ul{flex-direction:column;align-items:stretch;gap:0}
+    .menu ul li .menu-con{display:block;position:static;min-width:0;padding:0 0 0 15px;background:transparent;box-shadow:none}
+    .banner-1{height:300px}
+    .ads-section{flex-direction:column;padding:20px}
+    .product-list .col3{width:calc(50% - 10px)}
+    .cart-wrap thead{display:none}
+    .cart-wrap table,.cart-wrap tbody,.cart-wrap tr,.cart-wrap td{display:block;width:100%}
+    .cart-wrap tbody tr{padding:10px 14px;border-bottom:8px solid #f5f5f5}
+    .cart-wrap tbody td{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border:none}
+    .cart-wrap tbody td::before{content:attr(data-label);color:#666;font-size:13px}
+    .cart-wrap tbody td.cart-empty{display:block}
+    .cart-wrap tbody td.cart-empty::before{content:none}
+    .cart-wrap tfoot tr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 14px}
+    .cart-wrap tfoot td{width:auto;padding:4px 0}
+}
+@media (max-width:480px){
+    .banner-1{height:200px}
+    .product-list .col3{width:100%}
+    .auth-section{padding:30px 12px}
+}
+
+
+/* =====================================================
+   PHẦN BỔ SUNG 2: trang combo + đăng nhập/đăng ký
+   ===================================================== */
+.combo-list{margin:15px 0;padding-left:20px;line-height:1.8;color:#444}
+.combo-list li::marker{color:#00505e}
+
+.auth-section .show-pass{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;color:#555;cursor:pointer}
+.auth-section .gr input.sai{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,0.12)}
+
+
+/* =====================================================
+   PHẦN BỔ SUNG 3: RESPONSIVE CƠ BẢN CHO TẤT CẢ CÁC TRANG
+   (máy tính -> máy tính bảng -> điện thoại)
+   ===================================================== */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+
+/* laptop nhỏ / máy tính bảng ngang */
+@media (max-width:1100px){
+    .menu{margin-right:20px}
+    .menu li a{padding:15px 9px;font-size:14px}
+    .banner-1{height:450px}
+    .ads-section{padding:25px 20px}
+    .footer-content{padding:30px 20px}
+}
+
+/* máy tính bảng: chuyển sang menu 3 gạch */
+@media (max-width:900px){
+    nav{flex-wrap:wrap;padding:10px 0}
+    .logo img{height:55px;margin-left:15px}
+    .menu-toggle{display:block}
+    .menu{display:none;width:100%;margin:0}
+    .menu.open{display:block}
+    .menu>ul{flex-direction:column;align-items:stretch;gap:0}
+    .menu li a{padding:13px 20px;font-size:15px}
+    .menu ul li .menu-con{display:block;position:static;min-width:0;padding:0 0 0 15px;background:transparent;box-shadow:none}
+    .menu>ul>li:last-child .menu-con{right:auto}
+    .banner-1{height:350px}
+    .section-title{font-size:24px}
+    .ads-section{flex-wrap:wrap}
+    .ads-section .col4{flex:1 1 calc(50% - 20px)}
+}
+
+/* điện thoại lớn */
+@media (max-width:768px){
+    .section-title{font-size:22px;text-align:center}
+    .related-products-section{padding-top:15px;margin-top:10px}
+    .col3 img,.col4 img{height:200px}
+    .btn-left,.btn-right{width:36px;height:36px;font-size:16px}
+    .btn-left{left:10px}
+    .btn-right{right:10px}
+    .ads-section .col4{flex:1 1 100%}
+    .footer-content{flex-direction:column;gap:15px}
+    .footer-box{min-width:0}
+    .about-block{padding:15px 18px}
+    .qty button{width:34px;height:34px}
+}
+
+/* điện thoại nhỏ */
+@media (max-width:480px){
+    .logo img{height:45px}
+    .section-title{font-size:20px}
+    .col3 img,.col4 img{height:180px}
+    .col3 h2{font-size:18px}
+    .auth-section #login,.auth-section #dangky{padding:30px 18px 20px}
+    #toast{width:90%;text-align:center;border-radius:12px}
+    .footer-bottom{font-size:13px}
+}
+
+
+/* =====================================================
+   PHẦN BỔ SUNG 4: HÌNH ẢNH
+   ===================================================== */
+/* banner có chữ trong ảnh -> giữ nguyên tỉ lệ 1024x572, không bị cắt */
+.banner-1{height:auto;aspect-ratio:1024/572;max-height:670px;overflow:hidden}
+.banner-1 img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.banner-1{height:auto}}
+@media (max-width:768px){.banner-1{height:auto}}
+@media (max-width:480px){.banner-1{height:auto}}
+
+/* logo đã cắt viền trắng nên có thể to hơn một chút */
+.logo img{height:60px}
+@media (max-width:768px){.logo img{height:42px}}
+
+
+/* =====================================================
+   PHẦN BỔ SUNG 5: TRANG COMBO (8 combo ở 2 hàng đầu)
+   ===================================================== */
+.col3 button + button{margin-top:8px}
+.col3 button.fm1{background:#fff;color:#00505e;border:1px solid #00505e}
+.col3 button.fm1:hover{background:#00505e;color:#fff}
+#chitiet{margin-bottom:30px}
+#chitiet .section-title{margin-top:10px}
+
+
+/* =====================================================
+   PHẦN BỔ SUNG 6: TRANG SẢN PHẨM (sanpham.html)
+   ===================================================== */
+.sp-page{padding:25px 0 40px}
+.sp-hero{text-align:center;padding:30px 15px;margin-bottom:20px;border-radius:12px;background:linear-gradient(135deg,#ebffff,#d8f5f5)}
+.sp-hero h1{margin:0 0 8px;color:#00505e;font-size:30px;letter-spacing:1px}
+.sp-hero p{margin:0;color:#555}
+.sp-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.tim-kiem{flex:1;min-width:220px;position:relative}
+.tim-kiem i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#00505e}
+.tim-kiem input{width:100%;padding:12px 14px 12px 40px;border:1px solid #ccc;border-radius:25px;font-size:15px;outline:none}
+.tim-kiem input:focus,#sapXep:focus{border-color:#00a6a6;box-shadow:0 0 0 3px rgba(0,166,166,0.15)}
+#sapXep{padding:12px 16px;border:1px solid #ccc;border-radius:25px;background:#fff;font-size:15px;cursor:pointer;outline:none}
+.tab-wrap{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tab-nhom{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid #b5d3d3;border-radius:25px;background:#fff;color:#00505e;font-size:14px;font-weight:bold;cursor:pointer;transition:0.3s}
+.tab-nhom:hover{background:#ebffff}
+.tab-nhom.active{background:#00505e;border-color:#00505e;color:#fff}
+.tab-nhom .dem{padding:1px 8px;border-radius:999px;background:rgba(0,80,94,0.12);font-size:12px}
+.tab-nhom.active .dem{background:rgba(255,255,255,0.25)}
+.sp-head{display:flex;align-items:baseline;justify-content:space-between;margin-top:20px}
+.sp-head .section-title{width:auto}
+.so-luong{color:#666;font-size:14px}
+.nut-sp{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.product-list .col3 .nut-sp button{margin-top:0;padding:10px 14px;font-size:14px}
+.khong-co{width:100%;padding:40px 10px;text-align:center;color:#666}
+.so-gio{display:inline-block;min-width:20px;padding:1px 6px;margin-left:3px;border-radius:999px;background:rgb(234,51,0);color:#fff;font-size:12px;text-align:center}
+@media (max-width:768px){
+    .sp-hero h1{font-size:22px}
+    .tab-wrap{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+    .tab-nhom{flex:0 0 auto}
+    .sp-head{justify-content:center;gap:10px}
+}
+
+
+/* ===== BỔ SUNG: đăng nhập/đăng ký, tin tức chi tiết, thanh toán ===== */
+/* Thanh đo độ mạnh mật khẩu */
+.mk-do{height:6px;margin-top:8px;background:#e6e6e6;border-radius:4px;overflow:hidden}
+.mk-do span{display:block;height:100%;width:0;background:#c0392b;transition:.3s}
+.mk-do-txt{display:block;margin-top:4px;font-size:12px;color:#777;min-height:16px}
+.auth-section .gr textarea{width:100%;padding:11px 12px;border:1px solid #ccc;border-radius:6px;font-size:15px;font-family:inherit;resize:vertical}
+.auth-section .gr textarea:focus{outline:none;border-color:#00a6a6;box-shadow:0 0 0 3px rgba(0,166,166,.15)}
+.auth-section .gr textarea.sai{border-color:#c0392b}
+.auth-section .gr .req{color:#c0392b}
+
+/* Tin tức: thẻ bấm được */
+.news-card img,.news-card h2{cursor:pointer}
+.news-card h2:hover{color:#00505e}
+.news-card .ngay{display:block;color:#888;font-size:13px;margin:6px 0}
+.news-card .fm{display:inline-block;text-decoration:none;text-align:center}
+
+/* Tin tức chi tiết */
+.news-detail{width:900px;max-width:95%;margin:30px auto;background:#fff}
+.news-crumb{font-size:14px;color:#777;margin-bottom:15px}
+.news-crumb a{color:#00505e;text-decoration:none}
+.news-detail h1{color:#00505e;font-size:30px;line-height:1.35;margin:0 0 10px}
+.news-meta{color:#888;font-size:14px;margin-bottom:20px}
+.news-hero{display:block;width:auto;max-width:100%;height:auto;max-height:560px;margin:0 auto;object-fit:contain;border-radius:10px;background:#f5f5f5}
+.news-body{margin-top:22px;font-size:17px;line-height:1.85;color:#333}
+.news-body p{margin:0 0 16px}
+.news-body h3{color:#00505e;margin:24px 0 8px}
+.news-body ul{padding-left:22px}
+.news-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0;padding:18px;background:#ebffff;border-radius:10px;align-items:center;justify-content:space-between}
+.news-cta a{background:#00505e;color:#fff;text-decoration:none;padding:11px 22px;border-radius:5px;font-weight:bold}
+.news-cta a:hover{background:#00a6a6}
+.news-nav{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.news-nav a{color:#00505e;text-decoration:none;font-weight:bold;max-width:48%}
+.news-nav a:hover{text-decoration:underline}
+.news-related h2{color:#222;border-bottom:3px solid #00505e;padding-bottom:6px;display:inline-block}
+
+/* Thanh toán */
+.checkout-section{padding:10px 0 25px}
+.checkout-box{background:#fff;border:1px solid #e2e2e2;border-top:4px solid #00505e;border-radius:10px;padding:25px;box-shadow:0 5px 15px rgba(0,0,0,.06);width:100%}
+.checkout-box h2{margin:0 0 5px;color:#00505e}
+.checkout-box .sub{margin:0 0 15px;color:#666;font-size:14px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.checkout-grid .full{grid-column:1/-1}
+.checkout-grid label{display:block;font-size:14px;font-weight:bold;margin-bottom:5px}
+.checkout-grid input[type=text],.checkout-grid input[type=tel],.checkout-grid input[type=email],.checkout-grid textarea{width:100%;padding:11px 12px;border:1px solid #ccc;border-radius:6px;font-size:15px;font-family:inherit}
+.checkout-grid input:focus,.checkout-grid textarea:focus{outline:none;border-color:#00a6a6;box-shadow:0 0 0 3px rgba(0,166,166,.15)}
+.checkout-grid .sai{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.12)!important}
+.pttt{display:flex;flex-wrap:wrap;gap:10px}
+.pttt label{display:flex;align-items:center;gap:6px;font-weight:normal;padding:9px 14px;border:1px solid #ccc;border-radius:6px;cursor:pointer;margin:0}
+.pttt input:checked+span{color:#00505e;font-weight:bold}
+.checkout-total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:14px 16px;background:#ebffff;border-radius:8px;font-weight:bold}
+.checkout-total b{color:#c0392b;font-size:20px}
+.checkout-msg{min-height:20px;margin:10px 0 0;color:#c0392b;font-size:14px}
+.checkout-actions{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.checkout-actions button{padding:12px 24px;border-radius:5px;font-weight:bold;cursor:pointer;font-size:15px;border:1px solid #00505e}
+.btn-xacnhan{background:#00505e;color:#fff}
+.btn-xacnhan:hover{background:#00a6a6}
+.btn-quaylai{background:#fff;color:#00505e}
+
+/* Hoá đơn sau khi đặt */
+.modal-don{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:15px;z-index:1000}
+.modal-don.show{display:flex}
+.don-box{background:#fff;border-radius:12px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:26px}
+.don-box .tick{width:54px;height:54px;border-radius:50%;background:#1e8449;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.don-box h2{text-align:center;color:#00505e;margin:0}
+.don-box .ma{text-align:center;color:#666;margin:4px 0 16px;font-size:14px}
+.don-box h4{margin:16px 0 6px;color:#00505e;border-bottom:1px solid #eee;padding-bottom:4px}
+.don-info p{margin:4px 0;font-size:15px}
+.don-info span{color:#777;display:inline-block;min-width:110px}
+.don-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.don-tbl td{padding:6px 4px;border-bottom:1px dashed #ddd}
+.don-tbl td:last-child{text-align:right;white-space:nowrap}
+.don-tong{display:flex;justify-content:space-between;margin-top:12px;font-weight:bold;font-size:17px}
+.don-tong b{color:#c0392b}
+.don-actions{display:flex;gap:10px;margin-top:20px}
+.don-actions button,.don-actions a{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:5px;font-weight:bold;cursor:pointer;border:1px solid #00505e;background:#fff;color:#00505e;font-size:15px}
+.don-actions .chinh{background:#00505e;color:#fff}
+@media print{body *{visibility:hidden}.don-box,.don-box *{visibility:visible}.don-box{position:absolute;left:0;top:0;max-height:none}.don-actions{display:none}}
+@media (max-width:600px){
+  .checkout-grid{grid-template-columns:1fr}
+  .news-detail h1{font-size:23px}
+  .news-body{font-size:16px}
+  .news-nav a{max-width:100%}
+  .checkout-actions button{width:100%}
+}
+
+
+/* ===== ICON GIỎ HÀNG + TÀI KHOẢN TRÊN MENU ===== */
+.menu .menu-text{display:none}
+.menu li.menu-icon>a{font-size:20px;position:relative}
+.menu li.menu-icon>a .so-gio{position:absolute;top:8px;right:-2px;margin:0;min-width:18px;padding:1px 5px;font-size:11px;line-height:16px;font-weight:bold}
+.menu li.menu-icon>a .ten-nguoi{font-size:14px;display:inline-block;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.menu .menu-con li a i{width:18px;margin-right:4px;color:#00505e}
+@media (max-width:900px){
+    .menu .menu-text{display:inline}
+    .menu li.menu-icon>a{font-size:15px}
+    .menu li.menu-icon>a .so-gio{position:static;margin-left:6px}
+}
+
+/* ===== TRANG ĐĂNG NHẬP / ĐĂNG KÝ 1 TRANG ===== */
+.auth-logo{text-align:center;font-size:54px;color:#00505e;line-height:1}
+.auth-tabs{display:flex;margin:14px 0 6px;border-bottom:2px solid #e2e2e2}
+.auth-tab{flex:1;padding:11px 6px;border:none;background:none;font-size:15px;font-weight:bold;color:#777;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:.2s}
+.auth-tab:hover{color:#00505e}
+.auth-tab.active{color:#00505e;border-bottom-color:#00505e}
+.o-icon{position:relative}
+.o-icon>i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#00505e;font-size:15px;pointer-events:none}
+.auth-section .gr .o-icon input{padding-left:38px;width:100%}
+.auth-section #btnLogin,.auth-section #btnDangKy{width:100%;margin-top:20px;padding:12px}
+.auth-section #btnLogin:disabled,.auth-section #btnDangKy:disabled{opacity:.6;cursor:not-allowed}
+.tb{min-height:22px;margin:12px 0 0;text-align:center;font-size:14px}
+.tb.loi{color:#c0392b}
+.tb.ok{color:#1e8449}
+
+/* ===== POPUP ĐĂNG NHẬP / ĐĂNG KÝ ===== */
+.am-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;justify-content:center;overflow-y:auto;padding:30px 12px;z-index:2000}
+.am-overlay.show{display:flex}
+.am-box{position:relative;background:#fff;width:100%;max-width:500px;margin:auto;border-radius:22px;padding:36px 38px 24px;box-shadow:0 15px 50px rgba(0,0,0,.3);color:#222}
+.am-close{position:absolute;top:18px;right:20px;border:none;background:none;font-size:30px;color:#00505e;cursor:pointer;line-height:1}
+.am-close:hover{color:#c0392b}
+.am-title{margin:6px 0 0;text-align:center;font-size:32px;letter-spacing:1px;color:#00505e}
+.am-sub{margin:18px 0 26px;text-align:center;color:#777;font-size:16px}
+.am-tabs{display:flex;margin-bottom:22px}
+.am-tab{flex:1;padding:14px 6px;border:none;background:none;border-bottom:3px solid #ddd;font-size:18px;color:#777;cursor:pointer;transition:.2s}
+.am-tab:hover{color:#00505e}
+.am-tab.active{color:#222;font-weight:bold;border-bottom-color:#00505e}
+.am-box label{display:block;margin:16px 0 8px;font-weight:bold;font-size:16px;color:#00505e}
+.am-box input[type=text],.am-box input[type=tel],.am-box input[type=email],.am-box input[type=password]{width:100%;padding:16px;border:1px solid #ccc;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.am-box input:focus{outline:none;border-color:#00a6a6;box-shadow:0 0 0 3px rgba(0,166,166,.15)}
+.am-box input.sai{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.am-box .am-show{display:flex;align-items:center;gap:8px;margin:16px 0 6px;font-weight:normal;font-size:15px;color:#555;cursor:pointer}
+.am-box .am-show i{font-size:16px}
+.am-btn{display:block;width:calc(100% - 40px);margin:20px auto 0;padding:15px;border:none;border-radius:10px;background:#00505e;color:#fff;font-size:17px;font-weight:bold;cursor:pointer;transition:.3s}
+.am-btn:hover{background:#00a6a6}
+.am-btn:disabled{opacity:.6;cursor:not-allowed}
+.am-msg{min-height:22px;margin:14px 0 0;text-align:center;font-size:14px}
+.am-msg.loi{color:#c0392b}
+.am-msg.ok{color:#1e8449}
+.am-switch{margin:8px 0 0;text-align:center;color:#444;font-size:16px}
+.am-switch a{color:#00505e;font-weight:bold;text-decoration:none;margin-left:4px}
+.am-switch a:hover{text-decoration:underline}
+.am-note{margin:22px 0 4px;text-align:center;font-size:13px;color:#999}
+.auth-page{min-height:60vh;background:#f5f5f5}
+@media (max-width:480px){
+  .am-box{padding:30px 18px 20px;border-radius:16px}
+  .am-title{font-size:26px}
+  .am-btn{width:100%}
+}
+
+/* TRANG GIỚI THIỆU */
+.video-hero{padding:35px 15px 40px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 30%,#5a1218,#16070a 75%)}
+.video-hero h1{margin:0 0 6px;font-size:32px;letter-spacing:2px}
+.video-hero p{margin:0 0 22px;color:#e8c27a}
+.intro-video{display:block;width:100%;max-width:1060px;height:auto;aspect-ratio:16/9;margin:0 auto;background:#000;border:2px solid #e8c27a;border-radius:12px;box-shadow:0 15px 40px rgba(0,0,0,.5)}
+.video-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.video-actions a{padding:12px 28px;border:2px solid #d62026;border-radius:30px;background:#d62026;color:#fff;font-weight:bold;text-decoration:none}
+.video-actions a.vien{background:transparent;border-color:#e8c27a;color:#e8c27a}
+.page-gioithieu .about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.page-gioithieu .about-block{max-width:none;margin:0}
+.page-gioithieu .about-block:last-child{grid-column:1/-1}
+@media (max-width:768px){
+    .page-gioithieu .about{grid-template-columns:1fr}
+    .video-hero h1{font-size:24px}
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết tin tức - Sushi Snow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="nav-full">
+        <nav>
+            <div class="logo">
+                <a href="index.html"><img src="image/logo.jpg" alt="Logo Sushi Snow"></a>
+            </div>
+            <button class="menu-toggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="gioithieu.html">Giới thiệu</a></li>
+                    <li><a href="tintuc.html" class="active">Tin tức</a></li>
+                    <li><a href="sanpham.html">Sản phẩm</a></li>
+                    <li class="dropdown">
+                        <a href="#">Set combo ▾</a>
+                        <ul class="menu-con">
+                            <li><a href="combo1.html">Combo gia đình &amp; nhóm</a></li>
+                            <li><a href="combo2.html">Combo cặp đôi &amp; cá nhân</a></li>
+                            <li><a href="#">Combo 10 sushi ngẫu nhiên</a></li>
+                            <li><a href="#">Combo 3 sashimi và 1 Coca vừa</a></li>
+                            <li><a href="#">Combo 2 set sushi mix đủ loại</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-icon"><a href="cart.html" aria-label="Giỏ hàng" title="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i><span class="menu-text"> Giỏ hàng</span><span id="soGio" class="so-gio" style="display:none">0</span></a></li>
+                    <li class="dropdown menu-icon">
+                        <a href="#" aria-label="Tài khoản" title="Tài khoản"><i class="fa-solid fa-circle-user"></i><span class="menu-text"> Tài khoản</span> ▾</a>
+                        <ul class="menu-con">
+                            <li><a href="taikhoan.html"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a></li>
+                            <li><a href="taikhoan.html?tab=dangky"><i class="fa-solid fa-user-plus"></i> Đăng ký</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        </div>
+
+    <!-- CHI TIẾT BÀI VIẾT (đổ từ js/tintuc.js) -->
+    <article class="news-detail" id="news-detail"></article>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-box">
+                <h2>SUSHI SNOW</h2>
+                <p>Hương vị ẩm thực Nhật Bản<br>tươi ngon, tinh tế mỗi ngày.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Liên kết</h3>
+                <a href="index.html">Trang chủ</a>
+                <a href="sanpham.html">Sushi - Sashimi</a>
+                <a href="gioithieu.html">Liên hệ</a>
+            </div>
+            <div class="footer-box">
+                <h3>Liên hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</p>
+                <p><i class="fa-solid fa-phone"></i> 0964 001 080</p>
+                <p><i class="fa-solid fa-envelope"></i> sushisnow@gmail.com</p>
+            </div>
+            <div class="footer-box">
+                <h3>Theo dõi</h3>
+                <div class="social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 SUSHI SNOW - All Rights Reserved</div>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <script src="js/tintuc.js"></script>
+</body>
+
+</html>

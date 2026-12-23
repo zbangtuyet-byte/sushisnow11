@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Sushi Snow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="nav-full">
+        <nav>
+            <div class="logo">
+                <a href="index.html"><img src="image/logo.jpg" alt="Logo Sushi Snow"></a>
+            </div>
+            <button class="menu-toggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="gioithieu.html">Giới thiệu</a></li>
+                    <li><a href="tintuc.html">Tin tức</a></li>
+                    <li><a href="sanpham.html">Sản phẩm</a></li>
+                    <li class="dropdown">
+                        <a href="#">Set combo ▾</a>
+                        <ul class="menu-con">
+                            <li><a href="combo1.html">Combo gia đình &amp; nhóm</a></li>
+                            <li><a href="combo2.html">Combo cặp đôi &amp; cá nhân</a></li>
+                            <li><a href="#">Combo 10 sushi ngẫu nhiên</a></li>
+                            <li><a href="#">Combo 3 sashimi và 1 Coca vừa</a></li>
+                            <li><a href="#">Combo 2 set sushi mix đủ loại</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-icon"><a href="cart.html" class="active" aria-label="Giỏ hàng" title="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i><span class="menu-text"> Giỏ hàng</span><span id="soGio" class="so-gio" style="display:none">0</span></a></li>
+                    <li class="dropdown menu-icon">
+                        <a href="#" aria-label="Tài khoản" title="Tài khoản"><i class="fa-solid fa-circle-user"></i><span class="menu-text"> Tài khoản</span> ▾</a>
+                        <ul class="menu-con">
+                            <li><a href="taikhoan.html"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a></li>
+                            <li><a href="taikhoan.html?tab=dangky"><i class="fa-solid fa-user-plus"></i> Đăng ký</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- BANNER -->
+        <div class="container banner-container">
+            <div class="banner">
+                <div class="banner-1">
+                    <img id="banner" src="image/banner1.webp" alt="Banner Sushi Snow">
+                    <button class="btn-left" onclick="left()" aria-label="Ảnh trước"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="btn-right" onclick="right()" aria-label="Ảnh tiếp theo"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GIỎ HÀNG -->
+    <div class="container cart-section">
+        <div class="row"><h1>Thông tin giỏ hàng</h1></div>
+        <div class="row cart-wrap">
+            <table>
+                <thead>
+                    <tr><th>STT</th><th>Tên sản phẩm</th><th>Hình</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th><th>Thao tác</th></tr>
+                </thead>
+                <tbody id="addCart">
+                    <!-- Render từ js/cart.js -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5">Tổng thành tiền</td>
+                        <td id="tongtien">0 đ</td>
+                        <td><button type="button" class="btn-pay" onclick="thanhToan()">Thanh toán</button></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- THÔNG TIN KHÁCH HÀNG (hiện khi bấm Thanh toán) -->
+    <section class="container checkout-section" id="checkout" style="display:none">
+        <div class="checkout-box">
+            <h2>Thông tin khách hàng</h2>
+            <p class="sub">Vui lòng điền thông tin để Sushi Snow giao món đến bạn. Mục có dấu <span style="color:#c0392b">*</span> là bắt buộc.</p>
+            <div class="checkout-grid">
+                <div>
+                    <label for="ck-hoten">Họ tên <span style="color:#c0392b">*</span></label>
+                    <input type="text" id="ck-hoten" placeholder="Nguyễn Văn A" autocomplete="name">
+                </div>
+                <div>
+                    <label for="ck-sdt">Số điện thoại <span style="color:#c0392b">*</span></label>
+                    <input type="tel" id="ck-sdt" placeholder="0901234567" maxlength="10" inputmode="numeric" autocomplete="tel">
+                </div>
+                <div class="full">
+                    <label for="ck-email">Email</label>
+                    <input type="email" id="ck-email" placeholder="Không bắt buộc" autocomplete="email">
+                </div>
+                <div class="full">
+                    <label for="ck-diachi">Địa chỉ giao hàng <span style="color:#c0392b">*</span></label>
+                    <input type="text" id="ck-diachi" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" autocomplete="street-address">
+                </div>
+                <div class="full">
+                    <label for="ck-ghichu">Ghi chú</label>
+                    <textarea id="ck-ghichu" rows="2" placeholder="VD: ít wasabi, giao giờ trưa, gọi trước khi đến..."></textarea>
+                </div>
+                <div class="full">
+                    <label>Phương thức thanh toán</label>
+                    <div class="pttt">
+                        <label><input type="radio" name="pttt" value="Thanh toán khi nhận hàng (COD)" checked> <span>Tiền mặt khi nhận hàng</span></label>
+                        <label><input type="radio" name="pttt" value="Chuyển khoản ngân hàng"> <span>Chuyển khoản</span></label>
+                        <label><input type="radio" name="pttt" value="Ví điện tử (MoMo/ZaloPay)"> <span>Ví điện tử</span></label>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-total"><span>Tổng thanh toán</span><b id="ck-tong">0 đ</b></div>
+            <p class="checkout-msg" id="ck-msg" role="alert"></p>
+            <div class="checkout-actions">
+                <button type="button" class="btn-xacnhan" onclick="xacNhanDatHang()">Xác nhận đặt hàng</button>
+                <button type="button" class="btn-quaylai" onclick="dongThanhToan()">Quay lại giỏ hàng</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM GỢI Ý -->
+    <section class="container related-products-section">
+        <h1 class="section-title">SUSHI VÀ SASHIMI</h1>
+        <div class="row product-list" id="productAll"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-box">
+                <h2>SUSHI SNOW</h2>
+                <p>Hương vị ẩm thực Nhật Bản<br>tươi ngon, tinh tế mỗi ngày.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Liên kết</h3>
+                <a href="index.html">Trang chủ</a>
+                <a href="sanpham.html">Sushi - Sashimi</a>
+                <a href="gioithieu.html">Liên hệ</a>
+            </div>
+            <div class="footer-box">
+                <h3>Liên hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</p>
+                <p><i class="fa-solid fa-phone"></i> 0964 001 080</p>
+                <p><i class="fa-solid fa-envelope"></i> sushisnow@gmail.com</p>
+            </div>
+            <div class="footer-box">
+                <h3>Theo dõi</h3>
+                <div class="social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 SUSHI SNOW - All Rights Reserved</div>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <div id="modalDon" class="modal-don" role="dialog" aria-modal="true"></div>
+    <div id="toast"></div>
+    <script>
+        let arr = [
+            "image/banner1.webp",
+            "image/banner2.webp",
+            "image/banner3.webp"
+        ];
+        let i = 0;
+        function showBanner() {
+            document.getElementById("banner").src = arr[i];
+        }
+        function left() {
+            i--;
+            if (i < 0) {
+                i = arr.length - 1;
+            }
+            showBanner();
+        }
+        function right() {
+            i++;
+            if (i >= arr.length) {
+                i = 0;
+            }
+            showBanner();
+        }
+        setInterval(right, 3000);
+    
+    </script>
+    <script src="js/ds.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+
+</html>
